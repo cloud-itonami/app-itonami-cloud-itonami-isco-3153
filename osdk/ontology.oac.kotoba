@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3153
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.flightoperationssupportdispatch.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3153")
+  (:iri-base "https://itonami.cloud/ns/flight-operations-support-dispatch#")
+
+  (class :flight-operations-support-dispatch/PreFlightPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-operations-support-dispatch/DomainGovernedArtifact])
+    (:primary-key :flight-operations-support-dispatch/planId)
+    (:required [:flight-operations-support-dispatch/planId :flight-operations-support-dispatch/flightNumber :flight-operations-support-dispatch/departureAirport :flight-operations-support-dispatch/arrivalAirport :flight-operations-support-dispatch/scheduledDeparture :flight-operations-support-dispatch/estimatedFuelKg :flight-operations-support-dispatch/crewCount :flight-operations-support-dispatch/governorId])
+    (:invariant "All actionTypes must target only support/dispatch objectTypes; any action attempting to modify flight-control state is rejected at the gover")
+    (:meaning "Enforces that no action targeting flight-control or safety-critical authority can be executed through this ontology."))
+
+  (class :flight-operations-support-dispatch/ChecklistEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-operations-support-dispatch/DomainGovernedArtifact])
+    (:primary-key :flight-operations-support-dispatch/entryId)
+    (:required [:flight-operations-support-dispatch/entryId :flight-operations-support-dispatch/checklistType :flight-operations-support-dispatch/itemDescription :flight-operations-support-dispatch/completedAt :flight-operations-support-dispatch/isVerified :flight-operations-support-dispatch/loggedBy :flight-operations-support-dispatch/planId])
+    (:invariant "Once an AuditLedgerRecord is persisted, no subsequent action may alter its decisionOutcome, rationale, or occurredAt fields.")
+    (:meaning "Guarantees that audit ledger records cannot be modified after creation."))
+
+  (class :flight-operations-support-dispatch/MechanicalConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-operations-support-dispatch/DomainGovernedArtifact])
+    (:primary-key :flight-operations-support-dispatch/concernId)
+    (:required [:flight-operations-support-dispatch/concernId :flight-operations-support-dispatch/aircraftRegistration :flight-operations-support-dispatch/concernDescription :flight-operations-support-dispatch/severityLevel :flight-operations-support-dispatch/reportedAt :flight-operations-support-dispatch/isResolved])
+    (:invariant "planStatus may only transition draft→submitted→governor-reviewed→archived; no backward or skip transitions are permitted.")
+    (:meaning "Enforces valid state transitions for pre-flight plans."))
+
+  (class :flight-operations-support-dispatch/GroundSupportCoordination
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-operations-support-dispatch/DomainGovernedArtifact])
+    (:primary-key :flight-operations-support-dispatch/coordinationId)
+    (:required [:flight-operations-support-dispatch/coordinationId :flight-operations-support-dispatch/serviceType :flight-operations-support-dispatch/requestedBy :flight-operations-support-dispatch/scheduledWindow :flight-operations-support-dispatch/isConfirmed :flight-operations-support-dispatch/notes :flight-operations-support-dispatch/planId :flight-operations-support-dispatch/concernId])
+    (:invariant "severityLevel must be an integer in the range [1, 5]; values outside this range are rejected.")
+    (:meaning "Constrains mechanical concern severity to a defined range."))
+
+  (class :flight-operations-support-dispatch/FlightOperationsGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-operations-support-dispatch/DomainGovernedArtifact])
+    (:primary-key :flight-operations-support-dispatch/governorId)
+    (:required [:flight-operations-support-dispatch/governorId :flight-operations-support-dispatch/governorVersion :flight-operations-support-dispatch/lastReviewAt :flight-operations-support-dispatch/totalProposalsReviewed :flight-operations-support-dispatch/totalProposalsRejected :flight-operations-support-dispatch/isEnforcing])
+    (:invariant "isConfirmed may only transition from false to true; once confirmed, the record becomes immutable except for notes.")
+    (:meaning "Ensures ground-support coordination records follow a confirmation lifecycle."))
+
+  (class :flight-operations-support-dispatch/AuditLedgerRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:flight-operations-support-dispatch/DomainGovernedArtifact])
+    (:primary-key :flight-operations-support-dispatch/ledgerId)
+    (:required [:flight-operations-support-dispatch/ledgerId :flight-operations-support-dispatch/actionType :flight-operations-support-dispatch/actorId :flight-operations-support-dispatch/occurredAt :flight-operations-support-dispatch/decisionOutcome :flight-operations-support-dispatch/rationale :flight-operations-support-dispatch/governorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit entry capturing a governance decision or state transition within the flight-operations support domain."))
+
+  (relation :flight-operations-support-dispatch/planHasChecklistEntries
+    (:from :flight-operations-support-dispatch/PreFlightPlan)
+    (:to :flight-operations-support-dispatch/ChecklistEntry)
+    (:foreign-key :flight-operations-support-dispatch/planId))
+
+  (relation :flight-operations-support-dispatch/planRequiresGroundSupport
+    (:from :flight-operations-support-dispatch/PreFlightPlan)
+    (:to :flight-operations-support-dispatch/GroundSupportCoordination)
+    (:foreign-key :flight-operations-support-dispatch/planId))
+
+  (relation :flight-operations-support-dispatch/governorReviewsPlan
+    (:from :flight-operations-support-dispatch/FlightOperationsGovernor)
+    (:to :flight-operations-support-dispatch/PreFlightPlan)
+    (:foreign-key :flight-operations-support-dispatch/governorId))
+
+  (relation :flight-operations-support-dispatch/governorLogsAudit
+    (:from :flight-operations-support-dispatch/FlightOperationsGovernor)
+    (:to :flight-operations-support-dispatch/AuditLedgerRecord)
+    (:foreign-key :flight-operations-support-dispatch/governorId))
+
+  (relation :flight-operations-support-dispatch/concernTriggersCoordination
+    (:from :flight-operations-support-dispatch/MechanicalConcern)
+    (:to :flight-operations-support-dispatch/GroundSupportCoordination)
+    (:foreign-key :flight-operations-support-dispatch/concernId))
+
+  (action :flight-operations-support-dispatch/submit-pre-flight-plan
+    (:target :flight-operations-support-dispatch/PreFlightPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a draft pre-flight plan for governor review. Transitions planStatus from 'draft' to 'submitted'."))
+
+  (action :flight-operations-support-dispatch/log-checklist-entry
+    (:target :flight-operations-support-dispatch/ChecklistEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new checklist entry associated with a pre-flight plan and records the logging actor and timestamp."))
+
+  (action :flight-operations-support-dispatch/flag-mechanical-concern
+    (:target :flight-operations-support-dispatch/MechanicalConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new mechanical concern against an aircraft registration, assigning severity and reporting timestamp."))
+
+  (action :flight-operations-support-dispatch/governor-review-proposal
+    (:target :flight-operations-support-dispatch/FlightOperationsGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers the governor to review a submitted pre-flight plan and record the decision outcome in the audit ledger."))
+
+  (action :flight-operations-support-dispatch/confirm-ground-support
+    (:target :flight-operations-support-dispatch/GroundSupportCoordination)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a ground-support coordination record as confirmed by the service provider."))
+
+  (action :flight-operations-support-dispatch/resolve-mechanical-concern
+    (:target :flight-operations-support-dispatch/MechanicalConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a previously flagged mechanical concern as resolved after maintenance completion."))
+
+)

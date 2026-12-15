@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-315-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3153",
+  "ontologySha256": "45e81f2fded35d7ca8c05d6fb44ab1e6bd945a431210c5175d527a2902d3b280",
+  "ontologyMetadataSha256": "92a81c854d08ae6f3c411a64842173f8d7ce59b01fdde1d0f58e9894095e3ebd",
+  "sdkTreeSha256": "961bbad721f1923fe8efdc7ef2b395be88a7888f4c8f04a4108bc852401136fb",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "deb7d697862df6e32d9a6e4c64dbf248aae031a8e6763862fd03b3fbda5574a8"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "eec9c51556dd1fb369df90c3eca36479e1f357d02625cd4ea5c6f805e51d9f7c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "fe6a9ff8e7e8b67516a771c91af42b4e9573e8206cd5bfd8963784b0adca967e"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmGroundSupport.ts",
+      "sha256": "f6afffcd4cce1a505f185a0966275cb14286209ff2423ab041b4e0457e5c42b1"
+    },
+    {
+      "path": "sdk/ontology/actions/flagMechanicalConcern.ts",
+      "sha256": "6b73a4ec313d4c07e729d9bb8f8df069f12a32b25e06ffeadcbc8a224c364fd0"
+    },
+    {
+      "path": "sdk/ontology/actions/governorReviewProposal.ts",
+      "sha256": "cb0272e105e7e54b48b38da533a30f1f08f3bd4a8d105e03da1cf796f512f60c"
+    },
+    {
+      "path": "sdk/ontology/actions/logChecklistEntry.ts",
+      "sha256": "a8ca887dad5c10f5f1371860d4ce8bac7d17dcbdfaf1b193e3e0ce73479c86e8"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveMechanicalConcern.ts",
+      "sha256": "9a7dd1a0cfc2222ad275c247c9055a86a575ead938b9944228791d1643c759df"
+    },
+    {
+      "path": "sdk/ontology/actions/submitPreFlightPlan.ts",
+      "sha256": "ab10c3edb257dc4e5657754cc802dffceba18dccd94cca5bcdf4587a2dc8ceb2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "20c05174d25e4c771d822ddf27d1e9f122cfa85b970f8b4bb186d2a5b1c702a6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6e65f0d17579f6778f9ef168f6de00cb5555446cb2a1933fbe21dd06f897a982"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerRecord.ts",
+      "sha256": "cc914e5d110a2a5f68185829e1166a820538f65d13018671b1338b444bd85053"
+    },
+    {
+      "path": "sdk/ontology/objects/ChecklistEntry.ts",
+      "sha256": "0d0f8e023b3cdf6e2deae9ce3f4a021eb1c12812c2bb6210df040808c6379ff7"
+    },
+    {
+      "path": "sdk/ontology/objects/FlightOperationsGovernor.ts",
+      "sha256": "c6ba6be084f0eab78fc8983f165fd958416e00af956a7b5592a1b585ad15ee23"
+    },
+    {
+      "path": "sdk/ontology/objects/GroundSupportCoordination.ts",
+      "sha256": "e9b210aaf0265bfdff462ee0ec622ea16ddf3e7959e5df31b6cbd132f06bceaf"
+    },
+    {
+      "path": "sdk/ontology/objects/MechanicalConcern.ts",
+      "sha256": "5315766297579df5adf324887f0ba1ac0cf9c72b96bba74df1f5ef7734b83e26"
+    },
+    {
+      "path": "sdk/ontology/objects/PreFlightPlan.ts",
+      "sha256": "4b1e584ff9cc6c7212a96de933f99f20460768293d9ca00343f7267a0634b8fb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
