@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PreFlightPlan } from './PreFlightPlan.js';
+import type { Isco3153ConceptNode } from './Isco3153ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ChecklistEntry {
+export namespace Isco3153CrosswalkEdge {
   export type PropertyKeys =
-    | 'checklistType'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'itemDescription'
-    | 'loggedBy'
-    | 'planId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentPlan: $SingleLinkAccessor<PreFlightPlan>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3153ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChecklistType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checklistType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +58,15 @@ export namespace ChecklistEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entryId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace ChecklistEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'MappingRelation'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ItemDescription'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemDescription: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoggedBy'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly loggedBy: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace ChecklistEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ChecklistEntry, ChecklistEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3153CrosswalkEdge, Isco3153CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChecklistEntry.Props = keyof ChecklistEntry.Props,
-  > = $Osdk.Instance<ChecklistEntry, OPTIONS, K>;
+    K extends keyof Isco3153CrosswalkEdge.Props = keyof Isco3153CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3153CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChecklistEntry.Props = keyof ChecklistEntry.Props,
+    K extends keyof Isco3153CrosswalkEdge.Props = keyof Isco3153CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ChecklistEntry extends $ObjectTypeDefinition {
+export interface Isco3153CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ChecklistEntry';
-  primaryKeyApiName: 'entryId';
+  apiName: 'Isco3153CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ChecklistEntry.ObjectSet;
-    props: ChecklistEntry.Props;
-    linksType: ChecklistEntry.Links;
-    strictProps: ChecklistEntry.StrictProps;
-    requiredProps: 'entryId';
-    apiName: 'ChecklistEntry';
-    description: 'An individual administrative checklist item logged during pre-flight or ground-support procedures.';
-    displayName: 'Checklist Entry';
+    objectSet: Isco3153CrosswalkEdge.ObjectSet;
+    props: Isco3153CrosswalkEdge.Props;
+    linksType: Isco3153CrosswalkEdge.Links;
+    strictProps: Isco3153CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3153CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3153 concepts to external registries.';
+    displayName: 'ISCO-3153 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface ChecklistEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentPlan: $ObjectMetadata.Link<PreFlightPlan, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3153ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChecklistType'
+       *   display name: 'CanonicalTargetId'
        */
-      checklistType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ConceptNodeId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +193,15 @@ export interface ChecklistEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EgressPermitted'
        */
-      entryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface ChecklistEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'MappingRelation'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemDescription'
+       *   display name: 'OntologyVerificationState'
        */
-      itemDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoggedBy'
+       *   display name: 'RepositoryAnchorId'
        */
-      loggedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'TargetConceptCode'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface ChecklistEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ChecklistEntry';
+    rid: 'ri.Isco3153CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ChecklistEntry = {
+export const Isco3153CrosswalkEdge = {
   type: 'object',
-  apiName: 'ChecklistEntry',
+  apiName: 'Isco3153CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ChecklistEntry',
+    rid: 'ri.Isco3153CrosswalkEdge',
   },
-} satisfies ChecklistEntry & { internalDoNotUseMetadata: { rid: string } } as ChecklistEntry;
+} satisfies Isco3153CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3153CrosswalkEdge;

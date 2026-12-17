@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PreFlightPlan } from './PreFlightPlan.js';
-import type { MechanicalConcern } from './MechanicalConcern.js';
+import type { Isco3153ConceptNode } from './Isco3153ConceptNode.js';
+import type { Isco3153Receipt } from './Isco3153Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GroundSupportCoordination {
+export namespace Isco3153SchemeEntry {
   export type PropertyKeys =
-    | 'concernId'
-    | 'coordinationId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConfirmed'
-    | 'notes'
-    | 'planId'
-    | 'requestedBy'
-    | 'scheduledWindow'
-    | 'serviceType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingConcern: $SingleLinkAccessor<MechanicalConcern>;
-    readonly parentPlan: $SingleLinkAccessor<PreFlightPlan>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco3153ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco3153Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConcernId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly concernId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoordinationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coordinationId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +88,33 @@ export namespace GroundSupportCoordination {
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'RevisionLabel'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestedBy'
+     *   display name: 'SchemeCode'
      */
-    readonly requestedBy: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledWindow'
+     *   display name: 'SchemeEntryId'
      */
-    readonly scheduledWindow: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ServiceType'
-     */
-    readonly serviceType: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -126,35 +130,35 @@ export namespace GroundSupportCoordination {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GroundSupportCoordination, GroundSupportCoordination.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3153SchemeEntry, Isco3153SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GroundSupportCoordination.Props = keyof GroundSupportCoordination.Props,
-  > = $Osdk.Instance<GroundSupportCoordination, OPTIONS, K>;
+    K extends keyof Isco3153SchemeEntry.Props = keyof Isco3153SchemeEntry.Props,
+  > = $Osdk.Instance<Isco3153SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GroundSupportCoordination.Props = keyof GroundSupportCoordination.Props,
+    K extends keyof Isco3153SchemeEntry.Props = keyof Isco3153SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GroundSupportCoordination extends $ObjectTypeDefinition {
+export interface Isco3153SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GroundSupportCoordination';
-  primaryKeyApiName: 'coordinationId';
+  apiName: 'Isco3153SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GroundSupportCoordination.ObjectSet;
-    props: GroundSupportCoordination.Props;
-    linksType: GroundSupportCoordination.Links;
-    strictProps: GroundSupportCoordination.StrictProps;
-    requiredProps: 'coordinationId';
-    apiName: 'GroundSupportCoordination';
-    description: 'A coordination record linking ground-service requests (fueling, catering, baggage) to a specific flight operation.';
-    displayName: 'Ground Support Coordination';
+    objectSet: Isco3153SchemeEntry.ObjectSet;
+    props: Isco3153SchemeEntry.Props;
+    linksType: Isco3153SchemeEntry.Links;
+    strictProps: Isco3153SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco3153SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-3153).';
+    displayName: 'ISCO-3153 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +166,39 @@ export interface GroundSupportCoordination extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingConcern: $ObjectMetadata.Link<MechanicalConcern, false>;
-      parentPlan: $ObjectMetadata.Link<PreFlightPlan, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco3153ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco3153Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'coordinationId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConcernId'
+       *   display name: 'CanonicalParentScheme'
        */
-      concernId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoordinationId'
+       *   display name: 'CanonicalTargetId'
        */
-      coordinationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +226,33 @@ export interface GroundSupportCoordination extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'OntologyVerificationState'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'RepositoryAnchorId'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'RevisionLabel'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedBy'
+       *   display name: 'SchemeCode'
        */
-      requestedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledWindow'
+       *   display name: 'SchemeEntryId'
        */
-      scheduledWindow: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ServiceType'
-       */
-      serviceType: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +266,21 @@ export interface GroundSupportCoordination extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GroundSupportCoordination';
+    rid: 'ri.Isco3153SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'coordinationId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GroundSupportCoordination = {
+export const Isco3153SchemeEntry = {
   type: 'object',
-  apiName: 'GroundSupportCoordination',
+  apiName: 'Isco3153SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'coordinationId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GroundSupportCoordination',
+    rid: 'ri.Isco3153SchemeEntry',
   },
-} satisfies GroundSupportCoordination & { internalDoNotUseMetadata: { rid: string } } as GroundSupportCoordination;
+} satisfies Isco3153SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco3153SchemeEntry;

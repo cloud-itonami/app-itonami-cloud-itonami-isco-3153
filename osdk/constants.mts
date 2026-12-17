@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3153" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-315-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.flightoperationssupportdispatch" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3153" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3153" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Flight Operations Support & Dispatch" as const;
-export const ONTOLOGY_SUMMARY = "Governor-gated ontology for ground-based pre-flight planning, administrative checklist logging, mechanical concern flagging, and ground-support coordination under ISCO-08 3153 scope." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/flight-operations-support-dispatch-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3153 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3153: cloud-itonami-isco-3153" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3153ToRepositoryAnchor",
+    "fromObject": "Isco3153SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3153ToCanonicalParent",
+    "fromObject": "Isco3153SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 6 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3153-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "PreFlightPlan": "planId",
-  "ChecklistEntry": "entryId",
-  "MechanicalConcern": "concernId",
-  "GroundSupportCoordination": "coordinationId",
-  "FlightOperationsGovernor": "governorId",
-  "AuditLedgerRecord": "ledgerId"
+  "Isco3153SchemeEntry": "schemeEntryId",
+  "Isco3153ConceptNode": "conceptNodeId",
+  "Isco3153CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3153Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-pre-flight-plan": {
-    "objectType": "PreFlightPlan",
-    "primaryKey": "planId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3153SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "log-checklist-entry": {
-    "objectType": "ChecklistEntry",
-    "primaryKey": "entryId"
+  "register-concept-node": {
+    "objectType": "Isco3153ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-mechanical-concern": {
-    "objectType": "MechanicalConcern",
-    "primaryKey": "concernId"
-  },
-  "governor-review-proposal": {
-    "objectType": "FlightOperationsGovernor",
-    "primaryKey": "governorId"
-  },
-  "confirm-ground-support": {
-    "objectType": "GroundSupportCoordination",
-    "primaryKey": "coordinationId"
-  },
-  "resolve-mechanical-concern": {
-    "objectType": "MechanicalConcern",
-    "primaryKey": "concernId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3153CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
